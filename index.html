@@ -137,6 +137,17 @@
 <script>
 (function () {
   const W = window.WebApp || null;
+  const launch = window.WebApp?.initDataUnsafe?.start_param ||
+    new URLSearchParams(window.WebApp?.initData || '').get('start_param') ||
+    new URLSearchParams(location.search).get('startapp') || '';
+  if (launch === 'panel' || /^panelbind_[A-Za-z0-9_-]+$/.test(launch)) {
+    const init = window.WebApp?.initData ||
+      new URLSearchParams(location.hash.slice(1)).get('WebAppData') || '';
+    const params = new URLSearchParams({ WebAppData: init });
+    if (launch.startsWith('panelbind_')) params.set('bind', launch.slice(10));
+    location.replace('https://sferum.obr38.ru/max-auth#' + params.toString());
+    return;
+  }
   const $ = (s) => document.querySelector(s);
   const main = $('#main');
   let data = null, tab = 'schedule', cls = null, menuDay = null, foodGroup = null, myClasses = [], folds = {}, infoGrade = null, clubDay = null, evGrade = null, evAll = false;
